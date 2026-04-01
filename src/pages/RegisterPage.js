@@ -22,7 +22,11 @@ function RegisterPage() {
   const regSubmit = async () => {
     try {
 
+<<<<<<< HEAD
+      const res = await axios.post("https://enew-ok1l.onrender.com/register", data);
+=======
       const res = await api.post("/register", data);
+>>>>>>> c58835c (fix update)
 
       alert(res.data);
 
