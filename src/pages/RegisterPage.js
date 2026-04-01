@@ -19,20 +19,16 @@ function RegisterPage() {
     });
   };
 
-  const regSubmit = async () => {
+  const regSubmit = async (e) => {
+    e.preventDefault();
+
     try {
-
       const res = await api.post("/register", data);
-
       alert(res.data);
-
       nav("/login");
-
     } catch (error) {
-
       console.log(error);
       alert("Registration Failed");
-
     }
   };
 
@@ -43,37 +39,36 @@ function RegisterPage() {
         Register Page
       </h4>
 
-      <input
-        name="username"
-        value={data.username}
-        onChange={changeName}
-        placeholder="Enter Username"
-        className="form-control mb-2"
-      />
+      <form onSubmit={regSubmit}>
+        <input
+          name="username"
+          value={data.username}
+          onChange={changeName}
+          placeholder="Enter Username"
+          className="form-control mb-2"
+        />
 
-      <input
-        name="email"
-        value={data.email}
-        onChange={changeName}
-        placeholder="Enter Email"
-        className="form-control mb-2"
-      />
+        <input
+          name="email"
+          value={data.email}
+          onChange={changeName}
+          placeholder="Enter Email"
+          className="form-control mb-2"
+        />
 
-      <input
-        type="password"
-        name="password"
-        value={data.password}
-        onChange={changeName}
-        placeholder="Enter Password"
-        className="form-control mb-3"
-      />
+        <input
+          type="password"
+          name="password"
+          value={data.password}
+          onChange={changeName}
+          placeholder="Enter Password"
+          className="form-control mb-3"
+        />
 
-      <button
-        onClick={regSubmit}
-        className="btn btn-success w-100"
-      >
-        Register
-      </button>
+        <button type="submit" className="btn btn-success w-100">
+          Register
+        </button>
+      </form>
 
     </div>
   );
